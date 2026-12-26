@@ -24,7 +24,7 @@
     font-family: "Roboto", Arial, Helvetica, sans-serif;
     padding: 0 1rem;
     color: #212128;
-    justify-content: start;
+    justify-content: flex-start;
     align-items: center;
     border: 2px solid transparent;
     height: var(--accordion-header-height);
@@ -36,6 +36,7 @@
   .accordion__toggle-btn {
     margin-right: 10px;
     border: none;
+    transform: rotate(-90deg);
     transition: transform 0.3s ease-in;
     background: none;
   }
@@ -54,7 +55,7 @@
 
   }
   .accordion__item.active .accordion__toggle-btn {
-    transform: rotate(-90deg);
+    transform: rotate(0deg);
     
   }
   
@@ -64,7 +65,8 @@
     border-radius: var(--accordion-border-radius);
   }
   .accordion__toggle-btn:focus {
-    outline: none;
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
   }
   
   

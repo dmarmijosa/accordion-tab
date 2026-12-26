@@ -25,3 +25,11 @@ Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To u
 ## Further help
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+
+## Accordion behavior
+
+The first section opens by default; additional sections can opt in with `[expanded]="true"`.
+The header toggles the matching body, with native keyboard activation on the button and matching
+expanded/hidden accessibility states. Set `[collapsing]="true"` to close other sections when opening
+a new one. Disabled items cannot be toggled, including through the custom header callback.
+The existing Angular 14 toolchain is retained; this change does not upgrade dependencies.
