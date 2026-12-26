@@ -1,5 +1,8 @@
 # AccordionComponent
 
+![Angular](https://img.shields.io/badge/Angular-14-DD0031?logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-4.7-3178C6?logo=typescript&logoColor=white)
+
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14.2.9.
 
 ## Development server
