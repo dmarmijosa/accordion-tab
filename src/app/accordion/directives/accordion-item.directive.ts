@@ -10,7 +10,7 @@ export class AccordionItem {
   @Input() title = "";
   @Input() disabled = false;
   @Input() expanded = false;
-  @ContentChild(AccordionContent) content!: AccordionContent;
-  @ContentChild(AccordionTitle) customTitle!: AccordionTitle;
-  @ContentChild(AccordionHeader) customHeader!: AccordionHeader;
+  @ContentChild(AccordionContent) content?: AccordionContent;
+  @ContentChild(AccordionTitle) customTitle?: AccordionTitle;
+  @ContentChild(AccordionHeader) customHeader?: AccordionHeader;
 }

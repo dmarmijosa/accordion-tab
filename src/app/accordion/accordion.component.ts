@@ -6,12 +6,13 @@ import {
   Component,
   ContentChildren,
   Input,
+  OnDestroy,
   QueryList,
 } from '@angular/core';
 import { AccordionItem } from './directives/accordion-item.directive';
 import { memoize } from 'lodash-es';
 import { map } from 'rxjs/operators';
-import { merge, of } from 'rxjs';
+import { merge, of, Subscription } from 'rxjs';
 
 @Component({
   selector: 'accordion',
@@ -26,32 +27,42 @@ import { merge, of } from 'rxjs';
     ]),
   ],
 })
-export class AccordionComponent implements AfterViewInit {
+export class AccordionComponent implements AfterViewInit, OnDestroy {
   expanded = new Set<number>([0]);
-  @Input() collapsing?:boolean = false;
+  @Input() collapsing = false;
+  private itemsSubscription?: Subscription;
 
   @ContentChildren(AccordionItem) items!: QueryList<AccordionItem>;
 
   constructor(private readonly cdr: ChangeDetectorRef) {}
 
-  ngAfterViewInit() {
-    merge(this.items.changes, of(this.items))
+  ngAfterViewInit(): void {
+    this.itemsSubscription = merge(this.items.changes, of(this.items))
       .pipe(map(() => this.items.toArray()))
-      .subscribe((items) => {
-        items.forEach((item, index) => {
+      .subscribe((accordionItems) => {
+        accordionItems.forEach((item, index) => {
           if (item.expanded) {
             this.expanded.add(index);
           }
         });
         this.cdr.detectChanges();
       });
-      console.log(this.expanded)
   }
+
+  ngOnDestroy(): void {
+    this.itemsSubscription?.unsubscribe();
+  }
+
   getToggleState = memoize((index: number) => {
     return this.toggleState.bind(this, index);
   });
 
-  toggleState = (index: number) => {
+  toggleState = (index: number): void => {
+    const item = this.items.get(index);
+    if (!item || item.disabled) {
+      return;
+    }
+
     if (this.expanded.has(index)) {
       this.expanded.delete(index);
     } else {
@@ -60,6 +71,6 @@ export class AccordionComponent implements AfterViewInit {
       }
       this.expanded.add(index);
     }
-    console.log(this.expanded)
+    this.cdr.markForCheck();
   };
 }
